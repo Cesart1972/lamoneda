@@ -173,6 +173,11 @@
 
     </div>
 
+    <!-- Datos para transferir (v9.9): alias grande para que Mercado Pago lo lea con la cámara,
+         copiar, titular, CBU, QR de cobro opcional y "Compartir alias por WhatsApp".
+         Lo arma js/share.js con cliente/config.js → pedido. Si no hay alias, no se muestra. -->
+    <div id="datosTransferencia" class="datos-transferencia" hidden></div>
+
   </div>
 
 </div>
@@ -548,6 +553,7 @@
 <!-- Modo SIMPLE: antes de app.js, para dibujar ya en el modo que corresponde -->
 <script src="js/modo-simple.js"></script>
 <script src="js/proveedores.js"></script>
+<script src="js/separadores.js"></script>
 <script src="app.js"></script>
 <script src="js/carrito.js"></script>
 <script src="js/chips.js"></script>
@@ -560,4 +566,4 @@
 <script src="js/pwa.js"></script>
 
 </body>
-</html>
+</html>

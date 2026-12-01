@@ -1640,6 +1640,8 @@ function crearBarraCategoria(nombre, cantidad) {
   const titulo = document.createElement("h2");
   titulo.textContent = nombre;
   barra.appendChild(titulo);
+  // Separador con imagen (js/separadores.js): la arma cuando la barra se va a ver
+  if (typeof adornarSeparador === "function") adornarSeparador(barra);
   return barra;
 }
 

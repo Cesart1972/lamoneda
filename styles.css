@@ -1562,6 +1562,34 @@ input::placeholder {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
 }
 
+/* Separador con imagen (js/separadores.js). El nombre queda para lectores de pantalla. */
+.catalogoSeparador.conImagen {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+
+.catalogoSeparador .separadorImagen {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.catalogoSeparador.conImagen .separadorImagen {
+  display: block;
+}
+
+.catalogoSeparador.conImagen h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .catalogoSeparador:first-child {
   margin-top: 0;
 }

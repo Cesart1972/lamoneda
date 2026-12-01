@@ -589,6 +589,29 @@ Aca vamos a darle funcionalidad al listado desplegable de candidatos. Al selecio
   - Tickets sin código (mandados con la versión anterior): como antes, precios de hoy.
 - Service worker v33.
 
+[9.9] 30-11-2026
+
+- Botón "Compartir": abajo de todo, "Datos para transferir" (para cuando un cliente pide el alias al cobrarle).
+  - El alias va grande, en negro sobre blanco y con letra de ancho parejo: en Mercado Pago, al cargar el alias del destinatario, se toca la cámara y se apunta a la pantalla.
+  - "Copiar alias", titular y, si está cargado, el CBU/CVU con su "Copiar".
+  - Si se carga la imagen del QR de cobro de Mercado Pago o del banco (cliente/config.js → pedido.qrCobro), va debajo: el cliente lo escanea y paga directo.
+  - Botón verde "Compartir alias por WhatsApp": abre WhatsApp con el mensaje armado (config → mensajes.compartirAlias) para elegir el chat del cliente.
+  - Sin alias en config.js, el bloque no aparece.
+- El alias ya no se ofrece en la bienvenida: ninguna tarjeta lo usa (la opción alias: true de la bienvenida sigue existiendo por si alguna distribuidora la quiere).
+- Service worker v34.
+
+[10.0] 30-11-2026
+
+- Separadores de categoría con imagen (js/separadores.js), en lugar de la barra naranja con el nombre.
+  - Se arman solos en el celular: el nombre de la categoría a la izquierda (letra Fredoka, se achica para entrar en hasta 3 renglones) y 3 fotos de la categoría en tarjetas blancas en abanico a la derecha, con sombra.
+  - Fotos: una por grupo (el poster si tiene) y los productos sueltos; primero los destacados y los que tienen stock.
+  - Se dibujan recién cuando la barra está por verse; quedan guardadas mientras la app está abierta.
+  - En el celular son 3 a 1 (1080 × 360); en pantallas anchas se estiran a lo ancho con 180 px de alto (las fotos quedan a la derecha).
+  - Estilos (cliente/config.js → separadores.estilo): "empresa" (color principal), "claro", "oscuro" o "variado".
+  - Una categoría puede tener su imagen propia (separadores.imagenes), que manda sobre la automática.
+  - Si una categoría no tiene fotos, o separadores.automatico es false, queda la barra de siempre.
+- Service worker v35.
+
 
 ---
 

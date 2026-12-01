@@ -111,11 +111,19 @@ const CLIENTE = {
     // Monto mínimo para poder enviar el pedido (0 = sin mínimo)
     compraMinima: 30000,
 
-    // Alias para transferencias (botón "Copiar" en la bienvenida)
+    // Alias para transferencias. Va en el ticket del pedido armado y en
+    // Compartir → "Datos para transferir" (grande, para leerlo con la cámara de Mercado Pago)
     alias: "cesarmompo.mp",
 
-    // Titular de la cuenta del alias (va en el ticket del pedido armado)
-    titular: "Cesar Alfredo Mompo"
+    // Titular de la cuenta del alias (ticket del pedido armado y Datos para transferir)
+    titular: "Cesar Alfredo Mompo",
+
+    // CBU o CVU (opcional; vacío = no se muestra)
+    cbu: "",
+
+    // Imagen del QR de cobro de Mercado Pago o del banco (opcional; vacío = no se muestra).
+    // Ejemplo: "imagenes/qr-cobro.png"
+    qrCobro: ""
   },
 
 
@@ -326,7 +334,26 @@ const CLIENTE = {
     introPedido: "Quiero realizar el siguiente pedido:",
 
     // Botón "Compartir" > "Link para compartir"
-    compartir: "¡Mirá esta aplicación! {link}"
+    compartir: "¡Mirá esta aplicación! {link}",
+
+    // Botón "Compartir" > "Datos para transferir" > "Compartir alias por WhatsApp"
+    // {alias}, {titular} y {cbu} se completan solos ({cbu} queda vacío si no hay CBU)
+    compartirAlias: "Te paso los datos para transferir 👇\nAlias: *{alias}*\nA nombre de: {titular}{cbu}"
+  },
+
+
+  /* ---------------- SEPARADORES DE CATEGORÍA ---------------- */
+  // Imagen al comienzo de cada categoría, en lugar de la barra con el nombre.
+  // automatico: true  → se arma sola con el nombre y 3 fotos de la categoría
+  // estilo: "empresa" (color principal), "claro", "oscuro" o "variado" (los alterna)
+  // imagenes: una imagen propia para una categoría (manda sobre la automática).
+  //   Medida recomendada 1080 × 360 px (3 a 1). Ejemplo:
+  //   imagenes: { "YERBAS 500g": "imagenes/separadores/yerbas.webp" }
+
+  separadores: {
+    automatico: true,
+    estilo: "empresa",
+    imagenes: {}
   },
 
 
