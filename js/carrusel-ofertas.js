@@ -23,6 +23,8 @@
 
    Configuración (cliente/config.js → carrusel):
    - visible: false lo apaga del todo (no se ve aunque haya ofertas).
+   - fondo: color del fondo ("#206D58" o "principal" = color principal de
+     la empresa). Vacío = los rayos cálidos de ofertas de siempre.
    - imagenes: tabla de imágenes verticales de 1080 × 1920 (formato de
      estado/historia; carpeta imagenes/carrusel/) con fecha desde y hasta.
      Sin "desde" no se publica; sin "hasta" no termina. Cada imagen vigente
@@ -40,6 +42,14 @@
 
   const seccion = document.getElementById("ofertasHoy");
   if (!seccion) return;
+
+  // Fondo del carrusel (config → carrusel.fondo). Vacío = rayos cálidos de ofertas
+  const fondoPropio = (typeof CLIENTE !== "undefined" && CLIENTE.carrusel && CLIENTE.carrusel.fondo) || "";
+  if (fondoPropio) {
+    seccion.classList.add("fondoPropio");
+    seccion.style.setProperty("--carrusel-fondo",
+      fondoPropio === "principal" ? "var(--color-principal)" : fondoPropio);
+  }
 
   const ARRASTRE_MINIMO = 8;        // px para que cuente como arrastre
   const ESPERA_PARA_GIRAR = 4000;   // ms quieto antes de volver a girar

@@ -612,6 +612,20 @@ Aca vamos a darle funcionalidad al listado desplegable de candidatos. Al selecio
   - Si una categoría no tiene fotos, o separadores.automatico es false, queda la barra de siempre.
 - Service worker v35.
 
+[10.1] 14-12-2026
+
+Cambios del motor que nacieron con la actualización de Sud Distribuidora (Sud 2.0). En La Moneda no cambia nada a la vista: las opciones nuevas vienen apagadas.
+
+- Catálogo sin precios (cliente/config.js → catalogo.mostrarPrecios: false).
+  - js/cliente.js crea SIN_PRECIOS y pone la clase "sinPrecios" en <html>; css/sin-precios.css (nuevo) oculta precios, botones de compra, pedido y Avisos.
+  - Quedan buscador, voz, chips, favoritos, modo SIMPLE y el botón de WhatsApp para consultar.
+  - app.js: agregarAlCarrito no hace nada en ese modo.
+  - Para publicar una versión sin precios se usa generar-sin-precios.bat (en la carpeta de Sud): copia la app, borra price, PrecioOferta y PrecioPorVolumen de products-data.js y pone mostrarPrecios: false.
+- Color del título "Catálogo" (colores.titulo). Vacío = usa colores.secundario, como hasta ahora.
+- Fondo del carrusel (carrusel.fondo): "principal" (color principal de la empresa), un color "#RRGGBB" o vacío (los rayos naranja de siempre).
+  - Con fondo propio: degradé del color, rayos blancos tenues y textos en blanco (clase fondoPropio en css/ofertas.css).
+- Service worker v36.
+
 
 ---
 

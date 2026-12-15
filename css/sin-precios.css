@@ -1,0 +1,38 @@
+/*====================================================
+SIN-PRECIOS.CSS
+Catálogo sin precios (cliente/config.js → catalogo.mostrarPrecios: false).
+js/cliente.js pone la clase "sinPrecios" en <html>.
+
+Se ocultan los precios y todo lo que sirve para armar un pedido.
+Queda el catálogo, el buscador, los chips, los favoritos y el botón
+de WhatsApp para consultar.
+====================================================*/
+
+/* Precios de la tarjeta, de los posters y del buscador */
+.sinPrecios .price,
+.sinPrecios .precioDetalle,
+.sinPrecios .formaColumnas,
+.sinPrecios .badgeAhorro,
+.sinPrecios .ofertaPrecios,
+.sinPrecios .ofertaAntes,
+.sinPrecios .posterPrecio,
+.sinPrecios .posterPrecioCondicion,
+.sinPrecios .posterPrecioAntes,
+.sinPrecios .searchSuggestionProductPrice,
+.sinPrecios .avisoPrecio,
+
+/* Botones de compra y pedido */
+.sinPrecios .purchaseActions,
+.sinPrecios .avisoAgregar,
+.sinPrecios #orderFooter,
+.sinPrecios #avisoMinimoFooter,
+
+/* Avisos de stock: sin pedido no tienen sentido */
+.sinPrecios .btn-avisos {
+    display:none !important;
+}
+
+/* Sin botones abajo, la tarjeta no necesita reservar ese lugar */
+.sinPrecios .productCard .productInfo {
+    padding-bottom:12px;
+}

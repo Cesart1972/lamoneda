@@ -935,3 +935,44 @@
     animation: none;
   }
 }
+
+
+/* ---------------- FONDO PROPIO (config → carrusel.fondo) ----------------
+   En lugar del velo cálido con rayos naranja: el color de la empresa,
+   más claro en el centro (detrás de la tarjeta) y más oscuro en los bordes.
+   Los rayos siguen girando, en blanco muy tenue. Títulos y textos en blanco. */
+
+.ofertasHoy.fondoPropio::after {
+  background:
+    radial-gradient(110% 85% at 50% 50%,
+      color-mix(in srgb, var(--carrusel-fondo) 78%, #ffffff) 0%,
+      var(--carrusel-fondo) 55%,
+      color-mix(in srgb, var(--carrusel-fondo) 75%, #000000) 100%);
+}
+
+.ofertasHoy.fondoPropio::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 22%),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.07) 0deg,
+      rgba(255, 255, 255, 0.07) 3deg,
+      rgba(255, 255, 255, 0) 8deg,
+      rgba(255, 255, 255, 0) 12deg,
+      rgba(255, 255, 255, 0.07) 18deg
+    );
+}
+
+.ofertasHoy.fondoPropio .ofertasHoyNombre {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.ofertasHoy.fondoPropio .ofertasHoyTermina,
+.ofertasHoy.fondoPropio .ofertasPista {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ofertasHoy.fondoPropio .ofertasHoyTitulo {
+  padding: 0 12px;
+}

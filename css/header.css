@@ -53,7 +53,7 @@ TITULO
     flex:1;
     display:flex;
     justify-content:center;
-    color:var(--color-secundario);
+    color:var(--color-titulo, var(--color-secundario));
     font-size:20px;
     font-weight:700;
     text-align:center;

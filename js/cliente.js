@@ -38,6 +38,16 @@ const SEARCH_RULES = CLIENTE.reglasBusqueda || [];
 
 /* ---------------- FILTROS AVANZADOS ---------------- */
 
+/* ---------------- CATÁLOGO SIN PRECIOS ---------------- */
+// cliente/config.js → catalogo.mostrarPrecios: false
+// Oculta precios, botones de compra y pedido (css/sin-precios.css).
+// Los precios además se borran de products-data.js con
+// "generar-sin-precios.bat", así no viajan al celular.
+
+const SIN_PRECIOS = CLIENTE.catalogo?.mostrarPrecios === false;
+if (SIN_PRECIOS) document.documentElement.classList.add("sinPrecios");
+
+
 const FILTROS = CLIENTE.filtros || [];
 
 // Devuelve todos los filtros en "ALL" (sin filtrar)
@@ -61,6 +71,7 @@ function filtrosVacios() {
   const mapa = {
     principal: ["--color-principal"],
     secundario: ["--color-secundario"],
+    titulo: ["--color-titulo"],
     boton: ["--accent"],
     botonOscuro: ["--accent-strong"],
     fondo: ["--bg"]

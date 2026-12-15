@@ -21,7 +21,7 @@
    PRECACHE_URLS.
    ========================================================= */
 
-const CACHE_VERSION = "v35";
+const CACHE_VERSION = "v36";
 const CACHE_APP = `app-${CACHE_VERSION}`;
 const CACHE_IMAGES = `imagenes-${CACHE_VERSION}`;
 
@@ -53,6 +53,7 @@ const PRECACHE_URLS = [
   "js/proveedores.js",
   "js/separadores.js",
   "css/proveedores.css",
+  "css/sin-precios.css",
   "css/modo-simple.css",
   "css/redes.css",
   "js/favoritos.js",

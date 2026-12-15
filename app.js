@@ -142,6 +142,7 @@ function guardarFormaEnCarrito(id, forma) {
 }
 
 function agregarAlCarrito(product, numeroForma) {
+  if (typeof SIN_PRECIOS !== "undefined" && SIN_PRECIOS) return;   // solo catálogo
   const id = idProducto(product);
   const forma = formaDeCompra(product, numeroForma);
   cart[id] = unidadesMinimas(forma);

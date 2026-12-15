@@ -32,6 +32,19 @@ const CLIENTE = {
   },
 
 
+  /* ---------------- CATÁLOGO CON O SIN PRECIOS ---------------- */
+  // true  = catálogo de venta: precios, "Agregar" y pedido por WhatsApp.
+  // false = solo catálogo (para clientes nuevos): sin precios ni pedido,
+  //         queda el botón de WhatsApp para consultar.
+  // Para publicar una versión sin precios no se cambia esto a mano: se usa
+  // "generar-sin-precios.bat", que además borra los precios de
+  // products-data.js (así no se pueden ver ni mirando el código).
+
+  catalogo: {
+    mostrarPrecios: true
+  },
+
+
   /* ---------------- PANTALLA DE CARGA ---------------- */
   // Se ve mientras abre la app. "fondo" tiene que ser el mismo color que
   // "background_color" de cliente/manifest.json (la pantalla que muestra el
@@ -78,6 +91,11 @@ const CLIENTE = {
   carrusel: {
     // false = no se muestra nunca (aunque haya ofertas o imágenes)
     visible: true,
+
+    // Color del fondo del carrusel. "principal" = el color principal de la
+    // empresa (colores.principal); también un color "#RRGGBB".
+    // Vacío ("") = los rayos cálidos naranja de las ofertas.
+    fondo: "",
 
     titulo: "🔥 Ofertas de hoy",
     // Si hoy no hay ofertas pero sí imágenes vigentes
@@ -363,6 +381,7 @@ const CLIENTE = {
   colores: {
     principal: "#FFA500",    // fondo del encabezado y títulos destacados
     secundario: "#7F00FF",   // título del catálogo
+    titulo: "",              // color del título "Catálogo" (vacío = usa secundario)
     boton: "#0f766e",        // botón "Agregar", borde del buscador
     botonOscuro: "#0b5f59",  // precios, botón "Agregar" al tocarlo, + y −
     fondo: "#f4f6f5"         // fondo general de la página
